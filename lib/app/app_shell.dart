@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'selected_page_provider.dart';
 import 'sidebar.dart';
-import 'theme_mode_provider.dart';
 
 /// The frame around every page: sidebar on the left, page on the right.
 class AppShell extends StatelessWidget {
@@ -33,36 +32,10 @@ class _PlaceholderPage extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 40),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            page.label,
-            style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 24),
-          const _TemporaryThemeToggle(),
-        ],
+      child: Text(
+        page.label,
+        style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
       ),
-    );
-  }
-}
-
-/// Placeholder until the sidebar has the real toggle.
-class _TemporaryThemeToggle extends ConsumerWidget {
-  const _TemporaryThemeToggle();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return FilledButton(
-      onPressed: () {
-        ref
-            .read(themeModeProvider.notifier)
-            .setMode(isDark ? ThemeMode.light : ThemeMode.dark);
-      },
-      child: Text(isDark ? 'Switch to light' : 'Switch to dark'),
     );
   }
 }
