@@ -10,7 +10,7 @@ void main() {
 
     expect(container.read(themeModeProvider), ThemeMode.system);
     // 1. Set the mode to dark.
-    container = ThemeMode.dark;
+    container.read(themeModeProvider.notifier).setMode(ThemeMode.dark);
     // 2. Expect the provider to now hold ThemeMode.dark.
     expect(container.read(themeModeProvider), ThemeMode.dark);
   });
