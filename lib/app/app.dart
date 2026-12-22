@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app_colors.dart';
+import 'app_theme.dart';
 import 'theme_mode_provider.dart';
 
 class BennyBooApp extends ConsumerWidget {
@@ -10,10 +12,37 @@ class BennyBooApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       title: 'Benny Boo',
-      theme: ThemeData.light(),
-      darkTheme: ThemeData.dark(),
+      theme: lightTheme,
+      darkTheme: darkTheme,
       themeMode: ref.watch(themeModeProvider),
-      home: const Scaffold(body: Center(child: _TemporaryThemeToggle())),
+      home: const Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _TemporaryWarnBox(),
+              SizedBox(height: 24),
+              _TemporaryThemeToggle(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Placeholder that shows a ThemeExtension color switching.
+class _TemporaryWarnBox extends StatelessWidget {
+  const _TemporaryWarnBox();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<AppColors>()!;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      color: colors.warnSoft,
+      child: Text('warnSoft box', style: TextStyle(color: colors.warn)),
     );
   }
 }
