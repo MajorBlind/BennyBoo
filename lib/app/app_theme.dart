@@ -42,6 +42,7 @@ ThemeData _buildTheme({
   required ColorScheme colorScheme,
 }) {
   return ThemeData(
+    fontFamily: 'Manrope',
     colorScheme: colorScheme,
     scaffoldBackgroundColor: background,
     extensions: [appColors],
