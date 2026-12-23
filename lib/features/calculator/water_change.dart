@@ -7,8 +7,11 @@ double? calculateGallonsToReplace({
   required double tankGallons,
   required double percent,
 }) {
-  // TODO(alan): check the inputs, then calculate the gallons.
-  throw UnimplementedError();
+  if (tankGallons > 0 && (percent >= 0 && percent <= 100)) {
+    return tankGallons * (percent / 100);
+  }
+
+  return null;
 }
 
 double gallonsToLiters(double gallons) {
