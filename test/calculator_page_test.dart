@@ -46,4 +46,23 @@ void main() {
     expect(ringAround(tank), findsNothing);
     expect(ringAround(percent), findsOneWidget);
   });
+
+  testWidgets('shows the water to replace while typing', (tester) async {
+    await openCalculator(tester);
+    await tester.enterText(find.byType(TextField).first, '3');
+    await tester.enterText(find.byType(TextField).last, '25');
+    await tester.pump();
+
+    expect(find.text('0.75 gal'), findsOneWidget);
+    expect(find.text('About 2.84 L'), findsOneWidget);
+  });
+
+  testWidgets('an empty percent shows the hint, not 0 gallons', (tester) async {
+    await openCalculator(tester);
+    await tester.enterText(find.byType(TextField).first, '3');
+    await tester.pump();
+
+    expect(find.textContaining('Enter tank volume'), findsOneWidget);
+    expect(find.text('0.00 gal'), findsNothing);
+  });
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/number_field.dart';
+import 'water_change_card.dart';
 
 class CalculatorPage extends StatefulWidget {
   const CalculatorPage({super.key});
@@ -12,6 +12,16 @@ class CalculatorPage extends StatefulWidget {
 class _CalculatorPageState extends State<CalculatorPage> {
   final _tankController = TextEditingController();
   final _percentController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _tankController.addListener(_rebuild);
+    _percentController.addListener(_rebuild);
+  }
+
+  /// The controllers already hold the new text, so there is nothing to set.
+  void _rebuild() => setState(() {});
 
   @override
   void dispose() {
@@ -28,16 +38,14 @@ class _CalculatorPageState extends State<CalculatorPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Calculator',
+            'Water calculators',
             style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 24),
-          NumberField(
-            label: 'Water in tank (gal)',
-            controller: _tankController,
+          WaterChangeCard(
+            tankController: _tankController,
+            percentController: _percentController,
           ),
-          const SizedBox(height: 16),
-          NumberField(label: 'Change (%)', controller: _percentController),
         ],
       ),
     );

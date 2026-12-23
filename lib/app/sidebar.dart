@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_colors.dart';
 import 'app_page.dart';
+import 'caps_label.dart';
 import 'selected_page_provider.dart';
 import 'sync_pill.dart';
 import 'theme_toggle.dart';
@@ -41,7 +42,10 @@ class Sidebar extends ConsumerWidget {
                 for (final page in AppPage.values)
                   if (page != AppPage.settings) navItem(page),
                 const SizedBox(height: 20),
-                const _GroupLabel('Coming in v2'),
+                const Padding(
+                  padding: EdgeInsets.only(left: 12, bottom: 4),
+                  child: CapsLabel('Coming in v2'),
+                ),
                 const _ComingSoonItem(
                   'Health log',
                   Icons.monitor_heart_outlined,
@@ -125,29 +129,6 @@ class _NavItem extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GroupLabel extends StatelessWidget {
-  const _GroupLabel(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 12, bottom: 4),
-      child: Text(
-        text.toUpperCase(),
-        semanticsLabel: text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.72, // 0.06 em at 12 px
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );
