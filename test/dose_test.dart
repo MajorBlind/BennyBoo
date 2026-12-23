@@ -15,4 +15,11 @@ void main() {
 
     expect(drops, closeTo(0.5283, 0.0001));
   });
+
+  test('rounding up ignores a tiny storage error', () {
+    // 1. Expect 4.0000000001 to round up to ...?
+    expect(roundDrops(4.0000000001, DoseRounding.up), 4);
+    // 2. Expect 4.01 to round up to ...?
+    expect(roundDrops(4.01, DoseRounding.up), 5);
+  });
 }
