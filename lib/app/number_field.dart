@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'field_label.dart';
 import 'focus_ring.dart';
 
 /// A labeled text field for typing a number.
@@ -21,17 +22,7 @@ class NumberField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Screen readers get the label from the Semantics widget below.
-        ExcludeSemantics(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-        ),
+        FieldLabel(label),
         const SizedBox(height: 6),
         FocusRing(
           radius: 10,
