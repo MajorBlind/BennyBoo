@@ -65,4 +65,14 @@ void main() {
     expect(find.textContaining('Enter tank volume'), findsOneWidget);
     expect(find.text('0.00 gal'), findsNothing);
   });
+
+  testWidgets("tank gallons of 0 shows hint", (tester) async {
+    await openCalculator(tester);
+    await tester.enterText(find.byType(TextField).first, '0');
+    await tester.enterText(find.byType(TextField).last, '25');
+    await tester.pump();
+
+    expect(find.textContaining('Enter tank volume'), findsOneWidget);
+    expect(find.text('0.00 gal'), findsNothing);
+  });
 }
