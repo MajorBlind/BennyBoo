@@ -24,6 +24,20 @@ void main() {
     );
   }
 
+  testWidgets('lists every unit when opened', (tester) async {
+    await showPicker(tester, onChanged: (_) {});
+    expect(find.text('L'), findsNothing);
+
+    await tester.tap(find.text('gal'));
+    await tester.pumpAndSettle();
+
+    // Once on the closed picker, and once in the open menu.
+    expect(find.text('gal'), findsNWidgets(2));
+    expect(find.text('L'), findsOneWidget);
+    expect(find.text('mL'), findsOneWidget);
+    expect(find.text('fl oz'), findsOneWidget);
+  });
+
   testWidgets('reports the unit the user picks', (tester) async {
     VolumeUnit? picked;
     await showPicker(tester, onChanged: (unit) => picked = unit);
